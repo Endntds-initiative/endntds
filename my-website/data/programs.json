@@ -1,0 +1,40 @@
+[
+    {
+      "title": "Community Health Education",
+      "description": "Empowering communities with knowledge about NTD prevention and early detection strategies to reduce disease burden.",
+      "image": "images/program1.jpg",
+      "link": "program-details.html",
+      "category": "Education",
+      "donateLink": "donate.html?program=Community%20Health%20Education",
+      "volunteerLink": "volunteer.html?program=Community%20Health%20Education"
+    },
+    {
+      "title": "Mass Drug Administration (MDA)",
+      "description": "Distributing essential medicines to affected populations to treat and prevent NTDs, improving overall community health.",
+      "image": "images/program2.jpg",
+      "link": "program-details.html",
+      "category": "MDA",
+      "donateLink": "donate.html?program=Mass%20Drug%20Administration",
+      "volunteerLink": "volunteer.html?program=Mass%20Drug%20Administration"
+    },
+    {
+      "title": "Research & Innovation",
+      "description": "Conducting research to develop innovative solutions and sustainable strategies for the elimination of NTDs worldwide.",
+      "image": "images/program3.jpg",
+      "link": "program-details.html",
+      "category": "Research",
+      "donateLink": "donate.html?program=Research%20%26%20Innovation",
+      "volunteerLink": "volunteer.html?program=Research%20%26%20Innovation"
+    },
+    {
+      "title": "Community Empowerment",
+      "description": "Supporting local initiatives, training health workers, and building resilient systems for long-term impact against NTDs.",
+      "image": "images/program4.jpg",
+      "link": "program-details.html",
+      "category": "Empowerment",
+      "donateLink": "donate.html?program=Community%20Empowerment",
+      "volunteerLink": "volunteer.html?program=Community%20Empowerment"
+    }
+  ]
+
+  

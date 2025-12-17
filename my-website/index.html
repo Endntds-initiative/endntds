@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EndNTDs Initiative Demo</title>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo" data-animate="fade-down">EndNTDs</div>
+      <ul class="nav-links" data-animate="fade-down">
+        <li><a href="team.html">Team</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="#media">Media</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#partners">Partners</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html">Donate</a></li>
+         <li><a href="volunteer.html">Volunteer</a></li>
+        <li><a href="#" id="newsletterBtn" class="btn">Subscribe</a></li>
+      </ul>
+      <div class="burger" data-animate="fade-down">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Parallax -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content" data-animate="fade-up">
+      <h1>End Neglected Tropical Diseases</h1>
+      <p>Together, we can eliminate NTDs and bring hope to millions.</p>
+      <a href="donate.html" id="donateBtnHero" class="btn btn-animated">Donate Now</a>
+    </div>
+    <div class="hero-image" data-animate="fade-left">
+      <img src="https://via.placeholder.com/500x350" alt="Hero Image">
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2 data-animate="fade-up">About Us</h2>
+    <p data-animate="fade-up">EndNTDs Initiative is committed to eradicating neglected tropical diseases through community engagement, education, and innovative solutions.</p>
+  </section>
+
+  <!-- Programs Section -->
+  <section id="programs" class="programs">
+    <h2 data-animate="fade-up">Our Programs</h2>
+    <div class="program-cards" id="program-cards"></div>
+  </section>
+
+  <!-- Media Section -->
+  <section id="media" class="media">
+    <h2 data-animate="fade-up">Media Gallery</h2>
+    <div class="media-carousel" id="mediaCarousel"></div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="testimonials">
+    <h2 data-animate="fade-up">What People Say</h2>
+    <div class="testimonial-carousel" id="testimonialCarousel"></div>
+  </section>
+
+  <!-- Partners Section -->
+  <section id="partners" class="partners">
+    <h2 data-animate="fade-up">Our Partners</h2>
+    <div class="partner-logos">
+      <img src="https://via.placeholder.com/150x80?text=Partner+1" alt="Partner 1" data-animate="fade-up">
+      <img src="https://via.placeholder.com/150x80?text=Partner+2" alt="Partner 2" data-animate="fade-up">
+      <img src="https://via.placeholder.com/150x80?text=Partner+3" alt="Partner 3" data-animate="fade-up">
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2 data-animate="fade-up">Contact Us</h2>
+    <form id="contactForm" data-animate="fade-up">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn btn-animated">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Donation Modal -->
+  <div id="donationModal" class="modal">
+    <div class="modal-content" data-animate="fade-up">
+      <span class="close">&times;</span>
+      <h2>Donate to EndNTDs</h2>
+      <form id="donationForm">
+        <input type="text" name="donor" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="number" name="amount" placeholder="Amount (USD)" required>
+        <button type="submit" class="btn btn-animated">Donate</button>
+      </form>
+      <p id="donationMessage" class="success-message"></p>
+    </div>
+  </div>
+
+  <!-- Newsletter Modal -->
+  <div id="newsletterModal" class="modal">
+    <div class="modal-content" data-animate="fade-up">
+      <span class="close">&times;</span>
+      <h2>Subscribe to Our Newsletter</h2>
+      <form id="newsletterForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <button type="submit" class="btn btn-animated">Subscribe</button>
+      </form>
+      <p id="newsletterMessage" class="success-message"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 EndNTDs Initiative. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+<style>
+
+/* Reset & Basics */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{line-height:1.6;color:#333;scroll-behavior:smooth;}
+a{cursor:pointer;}
+.btn-animated{transition:all 0.3s ease;transform:translateY(0);}
+.btn-animated:hover{transform:translateY(-5px);background:#ffb300;}
+
+/* Navbar */
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:#004d40;color:white;position:sticky;top:0;z-index:100;}
+.nav-links{display:flex;list-style:none;}
+.nav-links li{margin-left:1.5rem;}
+.nav-links a{color:white;text-decoration:none;transition:0.3s;}
+.burger{display:none;cursor:pointer;}
+.burger div{width:25px;height:3px;background:white;margin:5px;}
+
+/* Hero Section */
+.hero{position:relative;display:flex;justify-content:space-between;align-items:center;padding:6rem 2rem;color:white;overflow:hidden;}
+.hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://via.placeholder.com/1600x900') center/cover no-repeat;z-index:-1;transform:translateY(0);transition:transform 0.3s;}
+.hero-content{max-width:600px;}
+.hero-content h1{font-size:3rem;margin-bottom:1rem;text-shadow:2px 2px 6px rgba(0,0,0,0.5);}
+.hero-content p{font-size:1.2rem;margin-bottom:1.5rem;text-shadow:1px 1px 4px rgba(0,0,0,0.5);}
+.hero-image img{max-width:500px;border-radius:10px;}
+
+/* Sections */
+section{padding:4rem 2rem;}
+section h2{text-align:center;margin-bottom:2rem;color:#004080;}
+
+/* Programs */
+.program-cards{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;}
+.program-card{background:#f1f1f1;border-radius:10px;padding:1.5rem;width:300px;text-align:center;transition:transform 0.5s, opacity 0.5s;}
+
+/* Media Carousel */
+.media-carousel{display:flex;overflow:hidden;gap:1rem;}
+.media-carousel .media-item{min-width:300px;border-radius:10px;transition:transform 0.3s;}
+.media-carousel img,.media-carousel video,.media-carousel audio{width:100%;border-radius:10px;}
+
+/* Testimonials */
+.testimonial-carousel{display:flex;overflow:hidden;gap:1rem;}
+.testimonial{background:#004080;color:white;padding:2rem;border-radius:10px;min-width:300px;text-align:center;transition:transform 0.3s;}
+
+/* Partners */
+.partner-logos{display:flex;justify-content:center;align-items:center;gap:2rem;flex-wrap:wrap;}
+.partner-logos img{width:150px;}
+
+/* Contact */
+.contact form{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:1rem;}
+.contact input,.contact textarea{padding:0.8rem;border-radius:5px;border:1px solid #ccc;}
+
+/* Footer */
+footer{text-align:center;padding:2rem;background:#004080;color:white;}
+
+/* Modals */
+.modal{display:none;position:fixed;z-index:200;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,0.6);}
+.modal-content{background:#fff;margin:10% auto;padding:2rem;border-radius:10px;width:90%;max-width:500px;position:relative;}
+.modal-content .close{position:absolute;top:10px;right:20px;font-size:1.5rem;cursor:pointer;}
+.success-message{color:green;margin-top:1rem;font-weight:bold;}
+
+/* Scroll Animations */
+[data-animate]{opacity:0;transform:translateY(50px);transition:all 0.8s ease-out;}
+[data-animate].show{opacity:1;transform:translateY(0);}
+[data-animate="fade-left"]{transform:translateX(-50px);}
+[data-animate="fade-left"].show{transform:translateX(0);opacity:1;}
+[data-animate="fade-right"]{transform:translateX(50px);}
+[data-animate="fade-right"].show{transform:translateX(0);opacity:1;}
+[data-animate="fade-up"]{transform:translateY(50px);}
+[data-animate="fade-up"].show{transform:translateY(0);opacity:1;}
+[data-animate="fade-down"]{transform:translateY(-50px);}
+[data-animate="fade-down"].show{transform:translateY(0);opacity:1;}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero{flex-direction:column;text-align:center;}
+  .hero-image img{max-width:100%;margin-top:2rem;}
+  .nav-links{display:none;flex-direction:column;background:#004080;position:absolute;top:70px;right:0;width:200px;padding:1rem;}
+  .nav-links li{margin:1rem 0;}
+  .burger{display:block;}
+}
+ 
+</style>
+
+<script>
+
+// Burger menu toggle
+const burger=document.querySelector('.burger');
+const nav=document.querySelector('.nav-links');
+burger.addEventListener('click',()=>nav.classList.toggle('nav-active'));
+
+// Parallax Hero
+const heroBg=document.querySelector('.hero-bg');
+window.addEventListener('scroll',()=>{heroBg.style.transform=`translateY(${window.scrollY*0.3}px)`});
+
+// Programs (placeholder images)
+const programs=[
+  {title:'Community Education',description:'Educating communities on NTD prevention.',image:'https://via.placeholder.com/300x200?text=Program+1'},
+  {title:'Medical Outreach',description:'Providing treatment in remote areas.',image:'https://via.placeholder.com/300x200?text=Program+2'},
+  {title:'Research & Innovation',description:'Innovative solutions for NTDs.',image:'https://via.placeholder.com/300x200?text=Program+3'}
+];
+const programCards=document.getElementById('program-cards');
+programs.forEach(prog=>{
+  const card=document.createElement('div');
+  card.classList.add('program-card');
+  card.setAttribute('data-animate','fade-up');
+  card.innerHTML=`<img src="${prog.image}" alt="${prog.title}"><h3>${prog.title}</h3><p>${prog.description}</p>`;
+  programCards.appendChild(card);
+});
+
+// Scroll animations
+const animatedItems=document.querySelectorAll('[data-animate]');
+function handleScrollAnimation(){
+  const windowHeight=window.innerHeight;
+  animatedItems.forEach(item=>{
+    const itemTop=item.getBoundingClientRect().top;
+    if(itemTop<windowHeight-100){item.classList.add('show');}
+  });
+}
+window.addEventListener('scroll',handleScrollAnimation);
+window.addEventListener('load',handleScrollAnimation);
+
+// Media Carousel
+const mediaItems=[
+  {type:'image',src:'https://via.placeholder.com/300x200?text=Photo1'},
+  {type:'video',src:'https://sample-videos.com/video123/mp4/240/big_buck_bunny_240p_1mb.mp4'},
+  {type:'audio',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'},
+  {type:'image',src:'https://via.placeholder.com/300x200?text=Photo2'}
+];
+const mediaCarousel=document.getElementById('mediaCarousel');
+mediaItems.forEach(item=>{
+  const div=document.createElement('div'); div.classList.add('media-item'); div.setAttribute('data-animate','fade-up');
+  if(item.type==='image') div.innerHTML=`<img src="${item.src}">`;
+  if(item.type==='video') div.innerHTML=`<video controls><source src="${item.src}" type="video/mp4"></video>`;
+  if(item.type==='audio') div.innerHTML=`<audio controls><source src="${item.src}" type="audio/mp3"></audio>`;
+  mediaCarousel.appendChild(div);
+});
+let mediaIndex=0;
+setInterval(()=>{mediaCarousel.scrollTo({left:mediaIndex*310,behavior:'smooth'});mediaIndex=(mediaIndex+1)%mediaItems.length;},4000);
+
+// Testimonials
+const testimonials=[
+  {text:'EndNTDs changed my community.',author:'- Amina'},
+  {text:'I never knew NTDs could be prevented.',author:'- John'},
+  {text:'Volunteering has been life-changing.',author:'- Mary'}
+];
+const testimonialCarousel=document.getElementById('testimonialCarousel');
+testimonials.forEach(t=>{
+  const div=document.createElement('div'); div.classList.add('testimonial'); div.setAttribute('data-animate','fade-up');
+  div.innerHTML=`<p>"${t.text}"</p><h4>${t.author}</h4>`;
+  testimonialCarousel.appendChild(div);
+});
+let testIndex=0;
+setInterval(()=>{testimonialCarousel.scrollTo({left:testIndex*310,behavior:'smooth'});testIndex=(testIndex+1)%testimonials.length;},5000);
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();alert('Thank you! We will contact you soon.');e.target.reset();});
+
+// Donation modal
+const donationModal=document.getElementById('donationModal');
+document.querySelectorAll('#donateBtn,#donateBtnHero').forEach(btn=>{btn.addEventListener('click',e=>{e.preventDefault();donationModal.style.display='block';});});
+donationModal.querySelector('.close').onclick=()=>donationModal.style.display='none';
+window.onclick=e=>{if(e.target==donationModal)donationModal.style.display='none';}
+document.getElementById('donationForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('donationMessage').innerText='Thank you for your generous donation!';e.target.reset();});
+
+// Newsletter modal
+const newsletterModal=document.getElementById('newsletterModal');
+document.getElementById('newsletterBtn').addEventListener('click',e=>{e.preventDefault();newsletterModal.style.display='block';});
+newsletterModal.querySelector('.close').onclick=()=>newsletterModal.style.display='none';
+window.onclick=e=>{if(e.target==newsletterModal)newsletterModal.style.display='none';}
+document.getElementById('newsletterForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('newsletterMessage').innerText='Subscribed successfully!';e.target.reset();});
+
+</script>
+</html>

@@ -1,0 +1,28 @@
+// Get program title from URL query parameter
+const urlParams = new URLSearchParams(window.location.search);
+const programTitle = urlParams.get('title');
+
+const container = document.getElementById('program-details-container');
+
+fetch('data/programs.json')
+  .then(response => response.json())
+  .then(programs => {
+    const program = programs.find(p => p.title === programTitle);
+
+    if (!program) {
+      container.innerHTML = `<p>Program not found.</p>`;
+      return;
+    }
+
+    container.innerHTML = `
+      <h1>${program.title}</h1>
+      <img src="${program.image}" alt="${program.title}" class="program-detail-img">
+      <p>${program.description}</p>
+      <p><strong>Category:</strong> ${program.category}</p>
+      <a href="programs.html" class="btn">Back to Programs</a>
+    `;
+  })
+  .catch(error => {
+    console.error('Error loading program details:', error);
+    container.innerHTML = `<p>Error loading program details.</p>`;
+  });

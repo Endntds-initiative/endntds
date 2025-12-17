@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteer – EndNTDs Initiative</title>
+
+
+</head>
+<body>
+
+<header class="header">
+  <nav class="navbar">
+    <a href="index.html" class="logo">EndNTDsInitiative</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Back to Homepage</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="volunteer-form">
+  <div class="container">
+    <div id="program-name" class="program-name"></div>
+    <h2>Volunteer Form</h2>
+    <form id="volunteer-form">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+ <label for="text">Speciliasation (Optional)</label>
+ <input type="text" id="speciliasation">
+
+      <label for="message">Why do you want to volunteer? (Optional)</label>
+      <textarea id="message" rows="10"></textarea>
+
+      <button type="submit" class="btn">Submit</button>
+    </form>
+    <div id="thank-you" style="margin-top:20px; color:green; font-weight:600;"></div>
+  </div>
+</section>
+
+
+<style>
+    /* Navbar */
+  .navbar{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:#004d40;color:white;position:sticky;top:0;z-index:100;}
+  .nav-links{display:flex;list-style:none;}
+  .nav-links li{margin-left:1.5rem;}
+  .nav-links a{color:white;text-decoration:none;transition:0.3s;}
+  .burger{display:none;cursor:pointer;}
+  .burger div{width:25px;height:3px;background:white;margin:5px;}
+  .volunteer-form {
+    max-width: 600px;
+    margin: 50px auto;
+    background: #f4f6f8;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  }
+  .volunteer-form h2 {
+    color: #0a4a74;
+    margin-bottom: 20px;
+  }
+  .volunteer-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  .volunteer-form input, .volunteer-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+  .volunteer-form .btn {
+    background-color: #0a4a74;
+    color: #fff;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+  }
+  .logo {
+    color: #f4f6f8;
+  }
+  .volunteer-form .btn:hover {
+    background-color: #ffcc00;
+    color: #0a4a74;
+  }
+  .program-name {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #0a4a74;
+  }
+</style>
+
+<script>
+  // Get program name from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const program = urlParams.get('program');
+  const programNameDiv = document.getElementById('program-name');
+  if(program) {
+    programNameDiv.textContent = `You are volunteering for: ${program}`;
+  }
+
+  // Simple volunteer form submission (for demo)
+  const volunteerForm = document.getElementById('volunteer-form');
+  const thankYouDiv = document.getElementById('thank-you');
+
+  volunteerForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    thankYouDiv.textContent = `Thank you, ${name}, for volunteering${program ? ' for ' + program : ''}!`;
+    volunteerForm.reset();
+  });
+</script>
+
+</body>
+</html>

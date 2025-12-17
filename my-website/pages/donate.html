@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate – EndNTDsInitiativ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo" data-animate="fade-down">EndNTDs</div>
+    <ul class="nav-links" data-animate="fade-down">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html">Donate</a></li>
+         <li><a href="volunteer.html">Volunteer</a></li>
+      </ul>
+      <div class="burger" data-animate="fade-down">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section fade-in">
+    <h1>Support Our Mission</h1>
+    <p>Your contribution helps us reach more communities affected by NTDs.</p>
+
+    <div class="donation-card">
+      <h2>Choose Donation Amount</h2>
+
+      <div class="donation-box">
+        <button class="donate-btn" data-amount="5000"><i class="fas fa-hand-holding-heart"></i> ₦5,000</button>
+        <button class="donate-btn" data-amount="10000"><i class="fas fa-hand-holding-heart"></i> ₦10,000</button>
+        <button class="donate-btn" data-amount="50000"><i class="fas fa-hand-holding-heart"></i> ₦10,000</button>
+        <button id="custom-btn"><i class="fas fa-pencil-alt"></i> Custom</button>
+      </div>
+
+      <div id="custom-donation" class="hidden">
+        <input type="number" id="custom-amount" placeholder="Enter amount in ₦" min="1000" />
+        <button id="custom-donate-btn"><i class="fas fa-donate"></i> Donate</button>
+      </div>
+
+      <div class="payment-methods">
+        <label>Select Payment Method:</label>
+        <select id="payment-method">
+          <option value="paystack">Paystack</option>
+          <option value="flutterwave">Flutterwave</option>
+        </select>
+      </div>
+
+      <p id="appreciation-message" class="hidden">Thank you for your generous donation! ❤️</p>
+    </div>
+  </main>
+
+
+<style>
+  /* General Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+    color: #333;
+  }
+  
+  /* Navbar */
+  .navbar{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:#004d40;color:white;position:sticky;top:0;z-index:100;}
+  .nav-links{display:flex;list-style:none;}
+  .nav-links li{margin-left:1.5rem;}
+  .nav-links a{color:white;text-decoration:none;transition:0.3s;}
+  .burger{display:none;cursor:pointer;}
+  .burger div{width:25px;height:3px;background:white;margin:5px;}
+  
+  /* Main Section */
+  .section {
+    max-width: 700px;
+    margin: 3rem auto;
+    padding: 1rem;
+    text-align: center;
+  }
+  
+  .section h1 {
+    color: #004080;
+    margin-bottom: 0.5rem;
+  }
+  
+  .section p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  /* Donation Card */
+  .donation-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+  }
+  
+  .donation-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .donation-card h2 {
+    margin-bottom: 1rem;
+    color: #004080;
+  }
+  
+  /* Donation Buttons */
+  .donation-box {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  
+  .donation-box button {
+    flex: 1 1 40%;
+    margin: 0.5rem;
+    padding: 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #0066cc;
+    color: #fff;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+  }
+  
+  .donation-box button:hover {
+    background: #004080;
+    transform: translateY(-2px);
+  }
+  
+  /* Custom Donation */
+  #custom-donation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  #custom-donation input {
+    padding: 0.7rem 1rem;
+    width: 200px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+  
+  #custom-donate-btn {
+    background: #28a745;
+  }
+  
+  #custom-donate-btn:hover {
+    background: #218838;
+    transform: translateY(-2px);
+  }
+  
+  /* Payment Methods */
+  .payment-methods {
+    margin: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .payment-methods label {
+    font-weight: 600;
+  }
+  
+  .payment-methods select {
+    padding: 0.7rem 1rem;
+    font-size: 1rem;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+  }
+  
+  /* Appreciation Message */
+  #appreciation-message {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    display: inline-block;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.3s ease;
+  }
+  
+  #appreciation-message.visible {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+  
+  /* Fade-in effect */
+  .fade-in {
+    animation: fadeIn 1s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* -------------------- MOBILE RESPONSIVE -------------------- */
+  @media (max-width: 768px) {
+    .donation-box {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .donation-box button {
+      width: 80%;
+    }
+  
+    #custom-donation {
+      flex-direction: column;
+    }
+  
+    #custom-donation input,
+    #custom-donate-btn,
+    .payment-methods select {
+      width: 100%;
+    }
+  
+    #appreciation-message {
+      width: 90%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .navbar .logo-text {
+      font-size: 1.3rem;
+    }
+  
+    .section h1 {
+      font-size: 1.5rem;
+    }
+  
+    .donation-box button {
+      font-size: 0.95rem;
+      padding: 0.9rem;
+    }
+  
+    #custom-donation input,
+    #custom-donate-btn {
+      font-size: 0.95rem;
+      padding: 0.7rem;
+    }
+  }
+  .payment-methods select {
+    padding: 0.7rem 1rem;
+    font-size: 1rem;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .payment-methods select:hover {
+    border-color: #004080;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: scale(1.02);
+  }
+  
+  .donation-box button:hover,
+  #custom-donate-btn:hover {
+    box-shadow: 0 0 15px rgba(0, 102, 204, 0.6);
+  }
+</style>
+
+
+  <!-- Paystack & Flutterwave Scripts -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const donateBtns = document.querySelectorAll('.donate-btn');
+    const customBtn = document.getElementById('custom-btn');
+    const customDonationDiv = document.getElementById('custom-donation');
+    const customDonateBtn = document.getElementById('custom-donate-btn');
+    const customAmountInput = document.getElementById('custom-amount');
+    const paymentMethod = document.getElementById('payment-method');
+    const appreciationMessage = document.getElementById('appreciation-message');
+  
+    // Show/hide custom donation input
+    customBtn.addEventListener('click', () => {
+      customDonationDiv.classList.toggle('hidden');
+    });
+  
+    // Predefined donation buttons
+    donateBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const amount = btn.dataset.amount;
+        processDonation(amount);
+      });
+    });
+  
+    // Custom donation
+    customDonateBtn.addEventListener('click', () => {
+      const amount = customAmountInput.value;
+      if (!amount || amount < 1000) {
+        alert('Please enter a valid amount (min ₦1000)');
+        return;
+      }
+      processDonation(amount);
+    });
+  
+    // -------------------- Process Donation --------------------
+    function processDonation(amount) {
+      const method = paymentMethod.value;
+  
+      if (method === 'paystack') {
+        payWithPaystack(amount);
+      } else if (method === 'flutterwave') {
+        payWithFlutterwave(amount);
+      }
+    }
+  
+    // -------------------- Success Animation --------------------
+    function showSuccess(amount, method) {
+      appreciationMessage.textContent = `🎉 Thank you for donating ₦${amount} via ${method}! ❤️`;
+      appreciationMessage.classList.add('visible');
+  
+      // Trigger confetti
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+  
+      // Fade out after 5 seconds
+      setTimeout(() => {
+        appreciationMessage.classList.remove('visible');
+      }, 5000);
+  
+      // Reset custom donation input
+      customAmountInput.value = '';
+      customDonationDiv.classList.add('hidden');
+    }
+  
+    // -------------------- Paystack --------------------
+    function payWithPaystack(amount) {
+      const handler = PaystackPop.setup({
+        key: 'pk_test_xxxxxxxxxxxxxxxx', // Replace with your Paystack test key
+        email: 'donor@example.com', // Replace dynamically if available
+        amount: amount * 1000, // in kobo
+        currency: 'NGN',
+        ref: 'ENDNTDS_' + Math.floor((Math.random() * 1000000000) + 1),
+        callback: function(response) {
+          showSuccess(amount, 'Paystack');
+        },
+        onClose: function() {
+          alert('Donation window closed.');
+        }
+      });
+      handler.openIframe();
+    }
+  
+    // -------------------- Flutterwave --------------------
+    function payWithFlutterwave(amount) {
+      FlutterwaveCheckout({
+        public_key: "FLWPUBK_TEST-xxxxxxxxxxxx-X", // Replace with your Flutterwave test key
+        tx_ref: "ENDNTDS_" + Math.floor((Math.random() * 1000000000) + 1),
+        amount: amount,
+        currency: "NGN",
+        payment_options: "card, ussd, banktransfer",
+        customer: {
+          email: "donor@example.com",
+          phonenumber: "08012345678",
+          name: "Donor Name",
+        },
+        callback: function (data) {
+          if (data.status === "successful") {
+            showSuccess(amount, 'Flutterwave');
+          }
+        },
+        onclose: function() {
+          alert('Donation window closed.');
+        },
+        customizations: {
+          title: "EndNTDsInitiativ Donation",
+          description: "Donation to support NTD communities",
+          logo: "https://yourwebsite.com/logo.png",
+        },
+      });
+    }
+  });
+  </script>
+</body>
+</html>
